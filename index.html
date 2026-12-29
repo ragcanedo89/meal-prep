@@ -93,7 +93,7 @@ button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
-<header><h1>🥗 Meal Prep</h1><div class="sub" id="sub"></div><div id="syncp" data-a="sync" style="font-size:12px;margin-top:4px;cursor:pointer"></div></header>
+<header><h1>🥗 Meal Prep</h1><div class="sub" id="sub"></div><div id="syncp" data-a="sync" style="font-size:12px;margin-top:4px;cursor:pointer"></div><div id="acct" data-a="backup" style="font-size:12px;margin-top:2px;cursor:pointer;color:var(--mut)"></div></header>
 <main id="main"></main>
 <nav>
   <button data-t="plan"><b>📅</b>Mi semana</button>
@@ -131,6 +131,7 @@ function migrate(r){ // recetas del formato anterior (ingredientes sueltos) -> t
   r.skip=r.skip||[];r.links=r.links||[];return r}
 let sync={s:"pending",m:""};
 function paintSync(){
+  const ac=$("#acct");if(ac)ac.innerHTML=(typeof user!=="undefined"&&user&&user.email)?`👤 ${esc(user.email)} · <u>Respaldo y cuenta</u>`:"";
   const e=$("#syncp");if(!e)return;
   const t={ok:"☁️ Sincronizado",pending:"⏳ Sincronizando…",offline:"📴 Sin conexión · se guarda y se sube al volver",off:"📱 Solo en este dispositivo",err:"⚠️ No se pudo sincronizar"}[sync.s];
   e.textContent=t+(sync.m&&sync.s!=="ok"?` (${sync.m})`:"")+(sync.s==="ok"||sync.s==="offline"?"":" · toca para reintentar");
@@ -437,12 +438,12 @@ function planList(){
   return grouped(planCard)+(has?`<button class="p" style="width:100%;padding:13px;margin-top:8px" data-a="go-buy">Ver lista de compras →</button>`:"")}
 function recList(){return grouped(recCard)+`<div style="text-align:center;margin:22px 0 8px"><button class="s" data-a="backup">Respaldo y cuenta</button></div>`}
 function vPlan(){
-  if(!S.recipes.length)return `<div class="empty">Aún no tienes recetas.<br><br><button class="p" data-a="go-rec">Agregar mi primera receta</button></div>`;
+  if(!S.recipes.length)return `<div class="empty">Aún no tienes recetas.<br><br><button class="p" data-a="go-rec">Agregar mi primera receta</button><br><br><button class="s" data-a="backup">Cargar mis recetas desde un respaldo</button></div>`;
   const np=Object.keys(S.plan).filter(id=>S.recipes.some(r=>r.id===id)).length;
   return `<button class="${onlyPlan?"p":"s"}" style="width:100%;padding:12px;margin-top:8px" data-a="onlyplan">${onlyPlan?"✓ Mostrando solo mi semana ("+np+") · toca para ver todas":"📋 Ver solo las que elegi ("+np+")"}</button>`+toolbar()+`<p class="m" style="margin:2px 0">Toca “Agregar” en las recetas de tu semana y ajusta las porciones.</p><div id="list">${planList()}</div>`}
 function vRec(){
   let h=`<button class="p" style="width:100%;padding:13px;margin-top:8px" data-a="new">+ Nueva receta (pegar desde Trello)</button>`;
-  if(!S.recipes.length)return h+`<div class="empty">Copia el texto de tu tarjeta de Trello y pégalo aquí: se detectan porciones, ingredientes y enlaces.</div>`;
+  if(!S.recipes.length)return h+`<div class="empty">Copia el texto de tu tarjeta de Trello y pégalo aquí: se detectan porciones, ingredientes y enlaces.<br><br><button class="s" data-a="backup">Cargar mis recetas desde un respaldo</button></div>`;
   return h+toolbar()+`<div id="list">${recList()}</div>`}
 
 let selK="",selMode=false;const picked=new Set();
