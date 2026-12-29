@@ -1,11 +1,10 @@
-// Datos de conexión a tu base de datos de Firebase.
-// Se copian de: Firebase > Configuración del proyecto > Tus apps > App web.
+// Datos de conexión a tu base de datos de Firebase (proyecto meal-prep-c25d5).
 // No son contraseñas: la protección real son las reglas de Firestore (firestore.rules).
 window.FIREBASE_CONFIG = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyD8QTEsombCydpiW9DHd1F_hUNL9mlwk0E",
+  authDomain: "meal-prep-c25d5.firebaseapp.com",
+  projectId: "meal-prep-c25d5",
+  storageBucket: "meal-prep-c25d5.firebasestorage.app",
+  messagingSenderId: "183610460897",
+  appId: "1:183610460897:web:9755511f0a64a8fe5305a0"
 };
